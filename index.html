@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WANTORY | Product Intelligence</title>
+<style>
+:root {
+  --bg:#080a0e;
+  --panel:#11151c;
+  --line:#252b35;
+  --text:#f4f5f7;
+  --muted:#89919e;
+  --accent:#a5f36b;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,"Noto Sans JP",sans-serif;
+}
+header {
+  height:72px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo {font-size:23px;font-weight:800;letter-spacing:3px}
+.logo span {color:var(--accent)}
+.status {color:var(--muted);font-size:12px}
+.layout {display:flex;min-height:calc(100vh - 72px)}
+aside {
+  width:230px;
+  padding:30px 20px;
+  border-right:1px solid var(--line);
+}
+.nav-title {
+  color:#606977;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:15px 10px;
+}
+.nav-item {
+  padding:13px 12px;
+  margin:5px 0;
+  border-radius:7px;
+  color:var(--muted);
+  font-size:13px;
+}
+.nav-item.active {
+  background:#1b2420;
+  color:var(--accent);
+}
+main {flex:1;padding:48px 6%;max-width:1250px}
+.eyebrow {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+h1 {font-size:clamp(30px,5vw,48px);margin:14px 0 10px;letter-spacing:-1.5px}
+.subtitle {color:var(--muted);font-size:14px;line-height:1.8}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:25px;
+  margin-top:35px;
+}
+.panel h2 {font-size:17px;margin:0 0 8px}
+.description {color:var(--muted);font-size:12px;line-height:1.7}
+label {
+  display:block;
+  font-size:12px;
+  color:#c5cbd3;
+  margin:22px 0 9px;
+}
+input,textarea,select {
+  width:100%;
+  background:#090c11;
+  border:1px solid #303743;
+  color:white;
+  padding:14px;
+  border-radius:7px;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+textarea {min-height:115px;resize:vertical}
+input:focus,textarea:focus,select:focus {border-color:var(--accent)}
+button {
+  border:0;
+  border-radius:7px;
+  background:var(--accent);
+  color:#10150d;
+  font-weight:800;
+  padding:14px 22px;
+  cursor:pointer;
+  margin-top:20px;
+}
+button:hover {filter:brightness(1.1)}
+button:disabled {opacity:.5;cursor:wait}
+.results {display:none;margin-top:30px}
+.result-card {
+  border:1px solid var(--line);
+  background:#0d1117;
+  border-radius:9px;
+  padding:20px;
+  margin-top:13px;
+}
+.result-card h3 {margin:8px 0 12px;font-size:17px}
+.tag {
+  color:var(--accent);
+  font-size:10px;
+  letter-spacing:1px;
+}
+.result-card p {
+  color:#aeb6c1;
+  font-size:13px;
+  line-height:1.8;
+}
+.notice {
+  color:#e4c98a;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:18px;
+}
+footer {
+  color:#606977;
+  font-size:11px;
+  border-top:1px solid var(--line);
+  padding:25px 6%;
+}
+@media(max-width:700px) {
+  aside {display:none}
+  main {padding:35px 6%}
+  header {padding:0 6%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">WANTO<span>RY</span></div>
+  <div class="status">PRODUCT INTELLIGENCE PLATFORM</div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="nav-title">WORKSPACE</div>
+  <div class="nav-item active">▣ Product Lab</div>
+  <div class="nav-item">◈ Market Insights</div>
+  <div class="nav-item">⌁ Consumer Needs</div>
+  <div class="nav-title">MANAGEMENT</div>
+  <div class="nav-item">▤ Reports</div>
+  <div class="nav-item">⚙ Settings</div>
+</aside>
+
+<main>
+  <div class="eyebrow">WANTORY / PRODUCT LAB</div>
+  <h1>Turn Wants Into Reality.</h1>
+  <p class="subtitle">
+    消費者の隠れたニーズを発見し、<br>
+    新しい商品アイデアへと変換する。
+  </p>
+
+  <section class="panel">
+    <h2>Product Intelligence</h2>
+    <p class="description">
+      消費者の悩みや市場のニーズを入力してください。
+      商品開発の方向性を提案します。
+    </p>
+
+    <label for="industry">INDUSTRY / 業界</label>
+    <select id="industry">
+      <option>ファッション</option>
+      <option>美容・コスメ</option>
+      <option>食品・飲料</option>
+      <option>テクノロジー</option>
+      <option>ライフスタイル</option>
+      <option>その他</option>
+    </select>
+
+    <label for="need">CONSUMER NEED / 消費者のニーズ</label>
+    <textarea id="need" placeholder="例：自分らしい服を着たいけど、他の人とデザインが被ってしまう。"></textarea>
+
+    <label for="budget">TARGET PRICE / 想定販売価格</label>
+    <input id="budget" placeholder="例：10,000円">
+
+    <button id="generate" onclick="generateIdeas()">Generate Product Ideas ↗</button>
+
+    <div class="results" id="results">
+      <h2>Product Concepts</h2>
+      <p class="description">入力内容をもとにした初期アイデアです。</p>
+      <div id="cards"></div>
+      <p class="notice">
+        ※現在は試作版です。表示される提案は入力内容に基づく仮説であり、
+        実際の市場調査や消費者への検証結果ではありません。
+      </p>
+    </div>
+  </section>
+</main>
+</div>
+
+<footer>WANTORY © 2026 — TURN WANTS INTO REALITY.</footer>
+
+<script>
+function generateIdeas() {
+  const need = document.getElementById("need").value.trim();
+  const industry = document.getElementById("industry").value;
+  const budget = document.getElementById("budget").value.trim();
+
+  if (!need) {
+    alert("消費者のニーズを入力してください。");
+    return;
+  }
+
+  const button = document.getElementById("generate");
+  button.disabled = true;
+  button.textContent = "Generating...";
+
+  const concepts = [
+    {
+      name:"Concept 01 — Essential",
+      type:"BASIC SOLUTION",
+      idea:"必要な機能に絞り、使いやすさと価格のバランスを重視した商品。",
+      feature:"シンプルな設計・使いやすさ・日常への取り入れやすさ"
+    },
+    {
+      name:"Concept 02 — Premium",
+      type:"PREMIUM EXPERIENCE",
+      idea:"素材や品質、細部のデザインにこだわり、特別な体験を提供する商品。",
+      feature:"高品質な素材・独自のデザイン・ブランド体験"
+    },
+    {
+      name:"Concept 03 — Innovation",
+      type:"NEW EXPERIENCE",
+      idea:"既存の商品とは異なる視点から、ニーズを解決する新しい商品。",
+      feature:"独自の機能・新しい使い方・差別化された体験"
+    }
+  ];
+
+  document.getElementById("cards").innerHTML = concepts.map((c) => `
+    <div class="result-card">
+      <div class="tag">${c.type}</div>
+      <h3>${c.name}</h3>
+      <p>${c.idea}</p>
+      <p><strong>想定する特徴：</strong>${c.feature}</p>
+      <p><strong>業界：</strong>${industry}</p>
+      <p><strong>想定価格：</strong>${budget || "未設定"}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("results").style.display = "block";
+  button.disabled = false;
+  button.textContent = "Generate Product Ideas ↗";
+}
+</script>
+</body>
+</html>
