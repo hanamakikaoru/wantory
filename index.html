@@ -245,10 +245,11 @@ async function generateIdeas() {
       throw new Error(data.error || "AI connection failed");
     }
 
-    const resultText =
-      data.result?.response ||
-      data.result?.result ||
-      data.result;
+　　const resultText =
+  data.result?.choices?.[0]?.message?.content ||
+  data.result?.response ||
+  data.result?.result ||
+  data.result;
 
     const cards = document.getElementById("cards");
     cards.innerHTML = "";
