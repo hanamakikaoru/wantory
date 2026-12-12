@@ -281,6 +281,86 @@ async function generateIdeas() {
 }
 
 
+
+async function analyzeCompetitors() {
+  const product = document.getElementById("newProduct").value.trim();
+  const competitorInfo = document.getElementById("competitorInfo").value.trim();
+  const results = document.getElementById("competitorResults");
+  const button = document.querySelector("#competitor-analysis button");
+
+  if (!product || !competitorInfo) {
+    alert("新商品と競合商品の情報を入力してください。");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Analyzing...";
+  results.style.display = "block";
+  results.textContent = "競合商品を分析しています...";
+
+  try {
+    const response = await fetch(
+      "https://raspy-star-a4d3.xiushuzuoteng01.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          need:
+            "以下の新商品と競合商品の情報を比較分析してください。\n" +
+            "新商品：" + product + "\n" +
+            "競合商品情報：\n" + competitorInfo +
+            "\n\n商品名・価格・特徴の情報を整理し、差別化できる点、価格面の比較、改善案を日本語で報告してください。情報にない事実は推測せず、不明と明記してください。"
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "AI接続に失敗しました。");
+    }
+
+    const resultText =
+      data.result?.choices?.[0]?.message?.content ||
+      data.result?.response ||
+      data.result?.result ||
+      data.result;
+
+    results.textContent =
+      typeof resultText === "string"
+        ? resultText
+        : JSON.stringify(resultText, null, 2);
+
+  } catch (error) {
+    results.textContent = "分析エラー：" + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Analyze Competitors ↗";
+  }
+}
 </script>
+
+<section id="competitor-analysis" style="max-width:900px;margin:50px auto;padding:24px;background:#111827;border:1px solid #293548;border-radius:16px;color:white;">
+  <h2>Competitor Analysis</h2>
+  <p style="color:#9ca3af;">競合商品の情報を入力して、AIに比較分析させます。</p>
+
+  <label>分析したい新商品</label>
+  <input id="newProduct" type="text" placeholder="例：雨の日に履けるデニム" style="display:block;width:100%;padding:12px;margin:8px 0 20px;background:#1f2937;color:white;border:1px solid #374151;border-radius:8px;box-sizing:border-box;">
+
+  <label>競合商品名・ブランド・価格・特徴・URL</label>
+  <textarea id="competitorInfo" rows="7" placeholder="商品名：
+ブランド：
+価格：
+特徴：
+商品URL：" style="display:block;width:100%;padding:12px;margin:8px 0 20px;background:#1f2937;color:white;border:1px solid #374151;border-radius:8px;box-sizing:border-box;"></textarea>
+
+  <button onclick="analyzeCompetitors()" style="padding:13px 22px;background:#ffffff;color:#111827;border:0;border-radius:8px;font-weight:bold;cursor:pointer;">
+    Analyze Competitors ↗
+  </button>
+
+  <div id="competitorResults" style="display:none;margin-top:24px;padding:18px;background:#1f2937;border-radius:10px;white-space:pre-wrap;"></div>
+</section>
 </body>
 </html>
