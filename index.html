@@ -307,7 +307,8 @@ async function analyzeCompetitors() {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          need:
+         　mode: "competitor",
+        　 need:
             "以下の新商品と競合商品の情報を比較分析してください。\n" +
             "新商品：" + product + "\n" +
             "競合商品情報：\n" + competitorInfo +
